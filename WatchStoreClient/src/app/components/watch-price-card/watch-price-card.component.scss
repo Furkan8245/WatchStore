@@ -1,0 +1,50 @@
+.glass-card {
+  @apply flex items-center gap-6 p-6 rounded-[2.5rem] border relative overflow-hidden transition-all duration-500;
+  background: rgba(239, 246, 255, 0.4); // bg-blue-50/40
+  backdrop-filter: blur(16px);
+  border-color: rgba(219, 234, 254, 0.5); // border-blue-100/50
+  box-shadow: 0 10px 30px rgba(31, 38, 135, 0.05);
+
+  &:hover {
+    @apply -translate-y-1;
+    background: rgba(239, 246, 255, 0.6);
+    box-shadow: 0 20px 40px rgba(31, 38, 135, 0.1);
+  }
+}
+
+.glass-shine {
+  @apply absolute inset-0 pointer-events-none;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 100%);
+}
+
+.info-section {
+  @apply flex flex-col relative z-10;
+}
+
+.label {
+  @apply text-[10px] font-black uppercase tracking-[0.2em] mb-1;
+}
+
+.price-value {
+  @apply text-4xl font-black text-blue-600 tracking-tighter;
+}
+
+.kdv-badge {
+  @apply text-[9px] font-bold text-gray-400 mt-1;
+}
+
+.divider {
+  @apply h-12 w-[1px] bg-blue-200/50 relative z-10;
+}
+
+.stock-wrapper {
+  @apply flex items-center gap-2 text-gray-900 font-bold;
+}
+
+.status-indicator {
+  @apply relative flex h-3 w-3;
+  .ping { @apply animate-ping absolute h-full w-full rounded-full bg-green-400 opacity-75; }
+  .dot { @apply relative rounded-full h-3 w-3 bg-green-500; }
+}
+
+.stock-text { @apply tracking-tight; }

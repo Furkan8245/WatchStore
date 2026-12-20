@@ -1,0 +1,7 @@
+.back-btn {
+  @apply flex items-center gap-2 text-gray-400 hover:text-blue-600 mb-8 transition-all font-semibold;
+  
+  .arrow {
+    @apply group-hover:-translate-x-1 transition-transform;
+  }
+}

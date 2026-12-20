@@ -1,0 +1,74 @@
+<footer class="footer-container">
+  <div class="container mx-auto px-4 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
+      
+      <div class="lg:col-span-2 space-y-6">
+        <div>
+          <h2 class="brand-title">{{ brandInfo.name }}</h2>
+          <span class="est-text">{{ brandInfo.estText }}</span>
+        </div>
+        <p class="brand-description">
+          {{ brandInfo.description }}
+        </p>
+        <div class="space-y-3">
+          <span class="follow-title">{{ brandInfo.followUsText }}</span>
+          <div class="flex items-center gap-4">
+            @for (social of socialLinks; track social.platform) {
+              <a [href]="social.url" target="_blank" rel="noopener noreferrer" class="social-icon-link" [attr.aria-label]="social.platform">
+                @switch (social.iconKey) {
+                  @case ('instagram') {
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                  }
+                  @case ('twitter') {
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                  }
+                  @case ('youtube') {
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+                  }
+                  @case ('linkedin') {
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                  }
+                  @case ('facebook') {
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  }
+                }
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+
+      @for (column of columns; track column.title) {
+        <div class="space-y-4 lg:col-span-1">
+          <h3 class="column-title">{{ column.title }}</h3>
+          <ul class="space-y-2.5">
+            @for (link of column.links; track link.label) {
+              <li>
+                <a [routerLink]="link.route" [queryParams]="link.queryParams" class="footer-link">{{ link.label }}</a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-6 pt-8">
+      <p class="copyright-text">{{ brandInfo.copyright }}</p>
+      
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        @for (legal of legalLinks; track legal.label) {
+          <a [routerLink]="legal.route" class="legal-link">{{ legal.label }}</a>
+        }
+      </div>
+
+      <button (click)="scrollToTop()" class="scroll-top-btn" aria-label="Yukarı Çık">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</footer>

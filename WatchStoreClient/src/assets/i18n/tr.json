@@ -1,0 +1,19 @@
+{
+  "COMMON": {
+    "LOGOUT": "Çıkış Yap",
+    "WELCOME": "Hoş geldin",
+    "PANEL": "Panel"
+  },
+  "NAVBAR": {
+    "STATISTICS": "İstatistikler",
+    "WATCH_MANAGEMENT": "Saat Yönetimi",
+    "ABOUT_MANAGEMENT": "Hakkımızda Yönetimi"
+  },
+  "LOGIN": {
+    "TITLE": "Giriş Yap",
+    "USERNAME": "Kullanıcı Adı",
+    "PASSWORD": "Şifre",
+    "SUCCESS": "Giriş işlemi başarıyla tamamlandı.",
+    "ERROR": "Giriş yapılırken bir hata oluştu."
+  }
+}

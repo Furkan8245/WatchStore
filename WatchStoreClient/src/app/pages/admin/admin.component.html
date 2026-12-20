@@ -1,0 +1,25 @@
+<section class="admin-shell">
+  <header class="admin-header">
+    <h1 class="admin-title">Admin Paneli</h1>
+  </header>
+
+  <div class="admin-body">
+    <aside class="admin-sidebar" aria-label="Yönetim Menüsü">
+      <nav class="admin-nav">
+        @for (item of navItems; track item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="is-active"
+            class="admin-nav-link"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+    </aside>
+
+    <main class="admin-content">
+      <router-outlet />
+    </main>
+  </div>
+</section>

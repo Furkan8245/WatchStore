@@ -1,0 +1,50 @@
+<nav class="bg-slate-900 border-b border-slate-800 p-4 text-white shadow-md">
+  <div class="container mx-auto flex justify-between items-center">
+    
+    <div class="flex items-center gap-3">
+      <a [routerLink]="['/' + paths.adminRoot, paths.dashboard]" class="text-xl font-black tracking-wider text-emerald-400">
+        ENES<span class="text-slate-400 font-normal text-sm ml-1">SAAT</span>
+      </a>
+      <span class="bg-emerald-500/10 text-emerald-400 text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded border border-emerald-500/20">
+        {{ messages.NAVBAR.BADGE_PANEL }}
+      </span>
+    </div>
+    
+    <div class="flex items-center gap-6">
+      <a [routerLink]="['/' + paths.adminRoot, paths.dashboard]" 
+         routerLinkActive="text-emerald-400" 
+         class="text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">
+         {{ messages.NAVBAR.STATISTICS }}
+      </a>
+
+      <a [routerLink]="['/' + paths.adminRoot, paths.admin, paths.watches]" 
+         routerLinkActive="text-emerald-400" 
+         class="text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">
+         {{ messages.NAVBAR.WATCH_MANAGEMENT }}
+      </a>
+
+      <a [routerLink]="['/' + paths.adminRoot, paths.admin, paths.aboutUsAdmin]" 
+         routerLinkActive="text-emerald-400" 
+         class="text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">
+         {{ messages.NAVBAR.ABOUT_MANAGEMENT }}
+      </a>
+      
+      <div class="h-4 w-[1px] bg-slate-800"></div>
+
+      <div class="flex items-center gap-4">
+        <span class="text-xs text-slate-400 font-medium">
+          {{ messages.NAVBAR.WELCOME }}, <strong class="text-slate-200">{{ username() }}</strong>
+        </span>
+
+        <button (click)="onLogout()" 
+                class="bg-rose-500/10 hover:bg-rose-600 text-rose-400 hover:text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all border border-rose-500/20 active:scale-95 flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1 0 12.728 0M12 3v9" />
+          </svg>
+          {{ messages.NAVBAR.LOGOUT }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</nav>

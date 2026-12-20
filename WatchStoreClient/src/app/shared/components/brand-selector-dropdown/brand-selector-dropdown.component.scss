@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+.brand-dropdown {
+  @apply relative;
+
+  &__trigger {
+    @apply w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm flex items-center justify-between cursor-pointer text-left;
+
+    &--invalid {
+      @apply border-red-500;
+    }
+  }
+
+  &__placeholder {
+    @apply text-gray-400;
+  }
+
+  &__chevron {
+    @apply h-4 w-4 text-gray-400 transition-transform duration-150;
+
+    &--open {
+      @apply rotate-180;
+    }
+  }
+
+  &__menu {
+    @apply absolute z-30 mt-2 w-full rounded-2xl bg-white border border-gray-100 shadow-xl overflow-hidden;
+  }
+
+  &__list {
+    @apply max-h-60 overflow-y-auto divide-y divide-gray-50 py-1;
+  }
+
+  &__option {
+    @apply w-full px-4 py-2.5 text-left text-sm flex items-center justify-between hover:bg-blue-50/70 transition cursor-pointer;
+
+    &--selected {
+      @apply bg-blue-50 font-bold text-blue-700;
+    }
+  }
+
+  &__check {
+    @apply text-xs font-bold;
+  }
+
+  &__empty {
+    @apply px-4 py-3 text-xs text-gray-400;
+  }
+
+  &__footer {
+    @apply border-t border-gray-100 bg-gray-50/80 p-1.5;
+  }
+
+  &__add-btn {
+    @apply w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-bold text-blue-600 hover:bg-blue-50 transition flex items-center gap-2 cursor-pointer;
+  }
+}

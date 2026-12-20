@@ -1,0 +1,14 @@
+<div *ngIf="repeatedCurrencies().length > 0" class="w-full bg-gray-950 text-gray-300 text-xs py-1.5 border-b border-gray-800 overflow-hidden relative flex items-center select-none shadow-inner">
+  <div class="flex whitespace-nowrap animate-ticker gap-16 items-center">
+    
+    <div *ngFor="let rate of repeatedCurrencies()" class="flex items-center gap-2">
+      <span class="font-bold text-gray-100 tracking-wider">{{ rate.code }}</span>
+      <span class="text-gray-400 font-medium">{{ rate.name }}</span>
+      <div class="flex items-center gap-3 bg-gray-900 px-2 py-0.5 rounded border border-gray-800">
+        <span class="text-emerald-400"><span class="text-[10px] text-gray-500 mr-1">Alış:</span>{{ rate.buyingPrice | number:'1.2-4' }} ₺</span>
+        <span class="text-amber-400"><span class="text-[10px] text-gray-500 mr-1">Satış:</span>{{ rate.sellingPrice | number:'1.2-4' }} ₺</span>
+      </div>
+    </div>
+
+  </div>
+</div>

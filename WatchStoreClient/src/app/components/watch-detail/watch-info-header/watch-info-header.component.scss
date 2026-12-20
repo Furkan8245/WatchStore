@@ -1,0 +1,12 @@
+.breadcrumb {
+  @apply flex items-center gap-2 text-[11px] font-bold text-blue-600 uppercase tracking-widest mb-4;
+  .dot { @apply w-1 h-1 bg-blue-600 rounded-full; }
+}
+
+.brand-title {
+  @apply text-5xl md:text-6xl font-black text-gray-900 leading-none mb-4 italic tracking-tighter uppercase;
+}
+
+.model-subtitle {
+  @apply text-2xl text-gray-400 font-medium tracking-tight;
+}

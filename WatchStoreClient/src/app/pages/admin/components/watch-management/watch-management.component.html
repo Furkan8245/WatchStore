@@ -1,0 +1,33 @@
+<div class="mb-6 flex items-center justify-between gap-4">
+  <h2 class="text-lg font-bold text-gray-900">Saat Yönetimi</h2>
+
+  @if (!isFormOpen()) {
+    <button
+      type="button"
+      (click)="openNewWatchForm()"
+      class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition cursor-pointer"
+    >
+      + Yeni Saat Ekle
+    </button>
+  }
+</div>
+
+@if (isFormOpen()) {
+  <div class="mb-8">
+    <app-admin-watch-form
+      [initialData]="editingWatch()"
+      [brands]="brands()"
+      [categories]="categories()"
+      (brandAdded)="onBrandAdded()"
+      (save)="onSave($event)"
+      (cancel)="onCancelForm()">
+    </app-admin-watch-form>
+  </div>
+}
+
+<app-admin-watch-table
+  [watches]="watches()"
+  (edit)="onEdit($event)"
+  (delete)="onDelete($event)"
+  (stockChange)="onStockChange($event)">
+</app-admin-watch-table>

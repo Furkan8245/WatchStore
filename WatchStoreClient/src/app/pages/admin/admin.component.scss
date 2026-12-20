@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+.admin-shell {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 py-8;
+}
+
+.admin-header {
+  @apply mb-6;
+
+  .admin-title {
+    @apply text-2xl font-bold text-slate-900 tracking-tight;
+  }
+
+  .admin-subtitle {
+    @apply text-sm text-slate-500 mt-1;
+  }
+}
+
+.admin-body {
+  @apply flex flex-col lg:flex-row gap-6 items-start;
+}
+
+.admin-sidebar {
+  @apply w-full lg:w-72 shrink-0 bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm lg:sticky lg:top-6;
+
+  .admin-nav {
+    @apply flex flex-col gap-1;
+  }
+
+  .admin-nav-link {
+    @apply block px-4 py-2.5 text-sm font-medium text-slate-600 rounded-xl hover:bg-slate-50 hover:text-slate-900 transition-colors no-underline;
+
+    &.is-active {
+      @apply bg-slate-900 text-white font-semibold hover:bg-slate-900 hover:text-white;
+    }
+  }
+}
+
+.admin-content {
+  @apply flex-1 w-full min-w-0 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm;
+}

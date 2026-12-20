@@ -1,0 +1,47 @@
+.footer-container {
+  @apply bg-[#031124] text-white w-full font-sans;
+
+  .brand-title {
+    @apply text-2xl lg:text-3xl font-black tracking-[0.15em] uppercase text-white m-0;
+  }
+
+  .est-text {
+    @apply text-[11px] font-bold tracking-[0.3em] uppercase text-slate-400 mt-1 block;
+  }
+
+  .brand-description {
+    @apply text-slate-300 text-xs lg:text-sm leading-relaxed font-light max-w-md;
+  }
+
+  .follow-title {
+    @apply text-xs font-bold tracking-[0.2em] uppercase text-white block;
+  }
+
+  .social-icon-link {
+    @apply w-10 h-10 rounded-full border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:border-slate-400 hover:bg-slate-800/50 transition-all;
+  }
+
+  .column-title {
+    @apply text-xs font-bold tracking-[0.2em] uppercase text-white mb-2;
+  }
+
+  .footer-link {
+    @apply text-xs lg:text-sm text-slate-300 hover:text-white transition-colors font-light block py-0.5;
+  }
+
+  .footer-divider {
+    @apply w-full h-[1px] bg-slate-800 mt-12 mb-8;
+  }
+
+  .copyright-text {
+    @apply text-xs text-slate-400 font-light text-center lg:text-left;
+  }
+
+  .legal-link {
+    @apply text-xs text-slate-400 hover:text-white transition-colors font-light;
+  }
+
+  .scroll-top-btn {
+    @apply w-11 h-11 bg-white text-slate-900 rounded-none flex items-center justify-center hover:bg-slate-200 transition-all cursor-pointer border-none shadow-lg;
+  }
+}

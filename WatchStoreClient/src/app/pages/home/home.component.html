@@ -1,0 +1,31 @@
+<div class="container mx-auto px-4 py-8">
+  
+  <div class="mb-8">
+    <app-slider></app-slider>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-8">
+    
+    <aside class="md:w-64 flex-shrink-0">
+      <app-watch-filter-sidebar></app-watch-filter-sidebar>
+    </aside>
+
+    <main class="flex-grow">
+      @if (watchService.isLoading()) {
+        <div class="flex justify-center py-20">
+          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        </div>
+      } @else {
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          @for (watch of watchService.watches(); track watch.id; let i = $index) {
+            <app-watch-card 
+              [watch]="watch" 
+              [priority]="i < 4"> 
+            </app-watch-card>
+          }
+        </div>
+      }
+    </main>
+
+  </div>
+</div>

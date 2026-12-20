@@ -1,0 +1,86 @@
+<section class="dashboard-wrapper">
+  <header class="dashboard-header">
+    <div>
+      <h1 class="title">Yönetim Özeti</h1>
+      <p class="subtitle">Enes Saat stok, model ve kategori durumunun anlık özeti</p>
+    </div>
+    <button type="button" class="refresh-btn" (click)="reload()" [disabled]="loading()">
+      Yenile
+    </button>
+  </header>
+
+  @if (loading()) {
+    <div class="loader-container">
+      <div class="spinner"></div>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="error-box">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" class="retry-btn" (click)="reload()">Tekrar Dene</button>
+    </div>
+  } @else {
+    <div class="stats-grid">
+      <article class="stat-card">
+        <div class="card-header">
+          <span class="icon icon-blue">⌚</span>
+          <span class="badge badge-blue">Katalog</span>
+        </div>
+        <p class="label">Toplam Model</p>
+        <h3 class="value tabular-nums">{{ stats()?.totalWatches ?? 0 }}</h3>
+        <p class="hint">Aktif listelenen saat modelleri</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="card-header">
+          <span class="icon icon-orange">📦</span>
+          <span class="badge badge-orange">Envanter</span>
+        </div>
+        <p class="label">Toplam Stok</p>
+        <h3 class="value tabular-nums">
+          {{ stats()?.totalStock ?? 0 }} <span class="unit">Adet</span>
+        </h3>
+        <p class="hint">Depodaki toplam fiziksel ürün</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="card-header">
+          <span class="icon icon-green">₺</span>
+          <span class="badge badge-green">Değerleme</span>
+        </div>
+        <p class="label">Toplam Değer</p>
+        <h3 class="value text-green tabular-nums">
+          {{ (stats()?.totalValue ?? 0) | number:'1.2-2':'tr-TR' }} <span class="currency">TL</span>
+        </h3>
+        <p class="hint">Mevcut stokların toplam tutarı</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="card-header">
+          <span class="icon icon-purple">🗂️</span>
+          <span class="badge badge-purple">Sınıflandırma</span>
+        </div>
+        <p class="label">Kategori Sayısı</p>
+        <h3 class="value tabular-nums">{{ stats()?.categoryCount ?? 0 }}</h3>
+        <p class="hint">Tanımlı ürün kategorileri</p>
+      </article>
+    </div>
+
+    <div class="quick-actions">
+      <a [routerLink]="watchManagementRoute" class="action-card group">
+        <div class="action-info">
+          <h4>Saat Yönetimi</h4>
+          <p>Yeni saat ekle, stok ve fiyat bilgilerini güncelle</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a [routerLink]="aboutManagementRoute" class="action-card group">
+        <div class="action-info">
+          <h4>Hakkımızda & İçerik</h4>
+          <p>Kurumsal metinleri ve mağaza içeriklerini düzenle</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  }
+</section>

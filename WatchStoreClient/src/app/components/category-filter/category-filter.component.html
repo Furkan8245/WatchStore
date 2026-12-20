@@ -1,0 +1,13 @@
+<div class="category-buttons">
+  <button [class.active]="filterService.filter().categoryId === null" 
+          (click)="selectCategory(null)">
+    Tümü
+  </button>
+  
+  @for (cat of adminService.categories(); track cat.id) {
+    <button [class.active]="filterService.filter().categoryId === cat.id" 
+            (click)="selectCategory(cat.id)">
+      {{ cat.name }}
+    </button>
+  }
+</div>

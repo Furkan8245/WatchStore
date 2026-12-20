@@ -1,0 +1,45 @@
+@if (dataLoaded() && sliders().length > 0) {
+  <div 
+    class="relative w-full h-[280px] md:h-[400px] lg:h-[550px] rounded-xl shadow-lg group overflow-hidden"
+    (mouseenter)="stopAutoPlay()"
+    (mouseleave)="startAutoPlay()"
+    role="region"
+    aria-label="Enes Saat Slider">
+    
+    <div class="relative w-full h-full">
+      @for (slider of sliders(); track slider.id; let i = $index) {
+        <div 
+          class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out"
+          [class.opacity-100]="i === currentIndex()"
+          [class.z-10]="i === currentIndex()"
+          [class.opacity-0]="i !== currentIndex()"
+          [class.z-0]="i !== currentIndex()"
+          [attr.aria-hidden]="i !== currentIndex()">
+          
+          <app-image 
+            [src]="slider.imageUrl" 
+            alt="Enes Saat Slider"
+            [priority]="i === 0"
+            customClass="brightness-90 object-cover object-center rounded-xl w-full h-full">
+          </app-image>
+        </div>
+      }
+    </div>
+
+    @if (sliders().length > 1) {
+      <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20 flex space-x-2">
+        @for (slider of sliders(); track slider.id; let i = $index) {
+          <button 
+            type="button"
+            (click)="goToSlide(i)"
+            [attr.aria-label]="'Slayt ' + (i + 1)"
+            class="w-3 h-3 rounded-full transition-all duration-300 bg-white/50 border-none cursor-pointer hover:bg-white"
+            [class.bg-amber-500]="i === currentIndex()"
+            [class.scale-125]="i === currentIndex()">
+          </button>
+        }
+      </div>
+    }
+
+  </div>
+}

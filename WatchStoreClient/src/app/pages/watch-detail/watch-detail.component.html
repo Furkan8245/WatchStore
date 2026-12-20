@@ -1,0 +1,109 @@
+<div class="detail-container">
+  <div class="container mx-auto px-4 lg:px-8">
+    
+    <nav class="breadcrumb">
+      <button routerLink="/watches" class="back-link">
+        <span class="icon">←</span> Koleksiyona Dön
+      </button>
+    </nav>
+
+    @if (watch(); as item) {
+      <div class="product-card">
+        <div class="flex flex-col lg:flex-row">
+          
+          <div class="image-section">
+            <app-image 
+              [src]="item.imageUrl" 
+              [alt]="item.brand"
+              [priority]="true"
+              customClass="main-product-image">
+            </app-image>
+            @if (item.isBestSeller) {
+              <div class="badge">Çok Satan</div>
+            } @else {
+              <div class="badge">Premium Choice</div>
+            }
+          </div>
+
+          <div class="info-section">
+            <header class="info-header">
+              <span class="category-tag">Lüks Saat & Mücevher</span>
+              <h1 class="brand-name">{{ item.brand }}</h1>
+              <p class="model-name">{{ item.model }}</p>
+            </header>
+
+            <div class="description-box">
+              <h3 class="section-title">Ürün Açıklaması</h3>
+              <p class="description-text">{{ item.description }}</p>
+            </div>
+
+            @if (specifications().length > 0) {
+              <div class="specs-box">
+                <h3 class="section-title">Teknik Detaylar</h3>
+                <div class="specs-grid">
+                  @for (spec of specifications(); track spec.label) {
+                    <div class="spec-item">
+                      <span class="spec-label">{{ spec.label }}</span>
+                      <span class="spec-value">{{ spec.value }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+            @if (item.features && item.features.length > 0) {
+              <div class="features-box">
+                <h3 class="section-title">Öne Çıkan Özellikler</h3>
+                <div class="features-list">
+                  @for (feature of item.features; track feature) {
+                    <span class="feature-tag">
+                      <span class="check-icon">✓</span> {{ feature }}
+                    </span>
+                  }
+                </div>
+              </div>
+            }
+
+            <div class="price-action-area">
+              <div class="price-box">
+                <span class="price-label">YETKİLİ SATIŞ FİYATI</span>
+                <div class="price-value">
+                  {{ item.price | currency:'TRY':'symbol':'1.0-0' }}
+                  @if (item.originalPrice) {
+                    <span class="original-price">{{ item.originalPrice | currency:'TRY':'symbol':'1.0-0' }}</span>
+                  }
+                  <span class="vat-tag">KDV Dahil</span>
+                </div>
+              </div>
+
+              <div class="status-box">
+                <span class="status-indicator">
+                  <span class="dot"></span> Stokta Mevcut
+                </span>
+                <span class="shipping-tag">Ücretsiz Sigortalı Kargo</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button (click)="addToCart()" class="cart-btn">
+                  Sepete Ekle
+                </button>
+
+                <button (click)="buyOnWhatsApp()" class="whatsapp-btn">
+                  <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592"/>
+                  </svg>
+                  WhatsApp ile Hemen Al
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    } @else if (loading()) {
+      <div class="loader-wrapper">
+        <div class="spinner"></div>
+      </div>
+    }
+  </div>
+</div>

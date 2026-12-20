@@ -1,0 +1,96 @@
+$admin-bg: #1e3a8a;
+$content-bg: #ffffff;
+$accent-neon: #3b82f6;
+$accent-success: #10b981;
+$border-glow: #e2e8f0;
+$text-bright: #0f172a;
+$text-muted: #64748b;
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #22d3ee;
+  background: radial-gradient(circle at top left, #38bdf8 0%, #22d3ee 50%, #67e8f9 100%);
+  color: $text-bright;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #3b82f6;
+  border-bottom: 2px solid rgba($content-bg, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.admin-main-content {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  
+  @media (min-width: 768px) {
+    padding: 2.5rem 3rem;
+  }
+}
+
+.admin-page-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  animation: cyberSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cyberSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+:host ::ng-deep {
+  
+  .admin-card {
+    background-color: $content-bg;
+    border: 1px solid $border-glow;
+    border-radius: 14px;
+    padding: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease-in-out;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba($accent-neon, 0.3);
+      box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .btn-cyber-primary {
+    background: linear-gradient(135deg, $accent-neon 0%, #2563eb 100%);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba($accent-neon, 0.3);
+      transform: scale(1.02);
+    }
+  }
+  
+  .admin-page-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+  }
+}

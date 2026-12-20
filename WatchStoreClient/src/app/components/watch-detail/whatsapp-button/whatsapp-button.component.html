@@ -1,0 +1,9 @@
+<div class="button-wrapper">
+  <button 
+    #btn 
+    id="button" 
+    [class.onclic]="status === 'loading'" 
+    [class.validate]="status === 'success'"
+    (click)="processClick()">
+  </button>
+</div>

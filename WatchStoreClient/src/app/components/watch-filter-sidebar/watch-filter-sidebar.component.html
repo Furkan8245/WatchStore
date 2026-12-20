@@ -1,0 +1,88 @@
+<div class="filter-sidebar">
+  <div class="filter-header">
+    <h3>{{ messages.FILTER_SIDEBAR.TITLE }}</h3>
+    <button class="btn-clear" type="button" (click)="filterService.resetFilters()">
+      {{ messages.FILTER_SIDEBAR.BTN_RESET }}
+    </button>
+  </div>
+
+  <div class="filter-group">
+    <label>{{ messages.FILTER_SIDEBAR.LABEL_SEARCH }}</label>
+    <input type="text" 
+           [placeholder]="messages.FILTER_SIDEBAR.PLACEHOLDER_SEARCH" 
+           (input)="onSearchChange($event)"
+           [value]="filterService.filter().search ?? ''">
+  </div>
+
+  <div class="filter-group">
+    <label>{{ messages.FILTER_SIDEBAR.LABEL_CATEGORY }}</label>
+    <select (change)="onCategoryChange($event)" [value]="filterService.filter().categoryId ?? ''">
+      <option value="">{{ messages.FILTER_SIDEBAR.OPTION_ALL }}</option>
+      @for (category of categories(); track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Cinsiyet</label>
+    <select (change)="onSelectChange('gender', $event)" [value]="filterService.filter().gender ?? ''">
+      <option value="">Tümü</option>
+      <option value="Erkek">Erkek</option>
+      <option value="Kadın">Kadın</option>
+      <option value="Unisex">Unisex</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Fiyat Aralığı (TL)</label>
+    <div class="price-inputs">
+      <input type="number" 
+             placeholder="En Az" 
+             (input)="onNumberChange('minPrice', $event)"
+             [value]="filterService.filter().minPrice ?? ''">
+      <input type="number" 
+             placeholder="En Çok" 
+             (input)="onNumberChange('maxPrice', $event)"
+             [value]="filterService.filter().maxPrice ?? ''">
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <label>Kordon Malzemesi</label>
+    <select (change)="onSelectChange('strapMaterial', $event)" [value]="filterService.filter().strapMaterial ?? ''">
+      <option value="">Tümü</option>
+      <option value="Deri">Deri</option>
+      <option value="Çelik">Çelik</option>
+      <option value="Silikon">Silikon</option>
+      <option value="Titanyum">Titanyum</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Mekanizma</label>
+    <select (change)="onSelectChange('movementType', $event)" [value]="filterService.filter().movementType ?? ''">
+      <option value="">Tümü</option>
+      <option value="Otomatik">Otomatik</option>
+      <option value="Pilli (Quartz)">Pilli (Quartz)</option>
+      <option value="Kurmalı">Kurmalı</option>
+      <option value="Solar">Solar</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Cam Tipi</label>
+    <select (change)="onSelectChange('glassType', $event)" [value]="filterService.filter().glassType ?? ''">
+      <option value="">Tümü</option>
+      <option value="Safir">Safir</option>
+      <option value="Mineral">Mineral</option>
+      <option value="Kristal">Kristal</option>
+    </select>
+  </div>
+
+  <div class="filter-actions">
+    <button class="btn-apply" type="button" (click)="onApplyClick()">
+      Filtreleri Uygula
+    </button>
+  </div>
+</div>

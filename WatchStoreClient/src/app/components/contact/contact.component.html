@@ -1,0 +1,53 @@
+<div class="container mx-auto px-4 py-12" *ngIf="contactInfo() as info">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8 text-center">İletişim Bilgilerimiz</h1>
+  
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+    <!-- Sol Taraf: Bilgiler -->
+    <div class="space-y-6">
+      <div class="flex items-start gap-4">
+        <span class="text-2xl">📍</span>
+        <div>
+          <h3 class="font-semibold text-gray-800 text-lg">Açık Adres</h3>
+          <p class="text-gray-600 mt-1 leading-relaxed">{{ info.address }}</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <span class="text-2xl">📞</span>
+        <div>
+          <h3 class="font-semibold text-gray-800 text-lg">Telefon Numarası</h3>
+          <p class="text-gray-600 mt-1">{{ info.phoneNumber }}</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <span class="text-2xl">📧</span>
+        <div>
+          <h3 class="font-semibold text-gray-800 text-lg">E-Posta Adresi</h3>
+          <p class="text-gray-600 mt-1">{{ info.email }}</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <span class="text-2xl">🕒</span>
+        <div>
+          <h3 class="font-semibold text-gray-800 text-lg">Çalışma Saatleri</h3>
+          <p class="text-gray-600 mt-1 whitespace-pre-line">{{ info.workingHours }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sağ Taraf: Gömülü Google Harita -->
+    <div class="w-full h-[350px] rounded-xl overflow-hidden border border-gray-200 shadow-inner" *ngIf="safeMapUrl()">
+      <iframe 
+        [src]="safeMapUrl()" 
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</div>

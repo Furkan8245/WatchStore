@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.inline-brand {
+  @apply mt-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3;
+
+  &__header {
+    @apply flex items-center justify-between;
+  }
+
+  &__title {
+    @apply text-xs font-bold uppercase tracking-wider text-slate-700;
+  }
+
+  &__close {
+    @apply text-xs font-semibold text-slate-400 hover:text-slate-600 cursor-pointer;
+  }
+
+  &__grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-3;
+  }
+
+  &__label {
+    @apply block text-[11px] font-bold text-slate-500 uppercase mb-1;
+  }
+
+  &__input {
+    @apply w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-blue-500;
+  }
+
+  &__file {
+    @apply w-full px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white cursor-pointer;
+  }
+
+  &__preview {
+    @apply flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200;
+  }
+
+  &__preview-info {
+    @apply flex items-center gap-2.5;
+  }
+
+  &__preview-img {
+    @apply h-7 max-w-[84px] object-contain;
+  }
+
+  &__preview-name {
+    @apply text-xs text-slate-600 truncate max-w-[180px];
+  }
+
+  &__remove {
+    @apply text-xs font-semibold text-red-500 hover:text-red-700 cursor-pointer;
+  }
+
+  &__actions {
+    @apply flex justify-end;
+  }
+
+  &__submit {
+    @apply px-4 py-2 rounded-xl bg-slate-900 hover:bg-black disabled:opacity-50 text-white text-xs font-bold cursor-pointer;
+  }
+}

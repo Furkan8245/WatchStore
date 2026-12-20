@@ -1,0 +1,96 @@
+.detail-container {
+  @apply min-h-screen bg-[#FDFDFD] py-16;
+
+  .back-link {
+    @apply flex items-center text-gray-400 hover:text-blue-600 transition-all font-semibold mb-10 bg-transparent border-none cursor-pointer text-sm tracking-widest;
+    .icon { @apply mr-2 text-lg; }
+  }
+
+  .product-card {
+    @apply bg-white rounded-[50px] shadow-[0_30px_100px_rgba(0,0,0,0.05)] overflow-hidden border border-gray-50;
+  }
+
+  .image-section {
+    @apply lg:w-1/2 relative bg-[#F8F8F8] min-h-[500px] overflow-hidden;
+    
+    .main-product-image { @apply w-full h-full object-cover transition-transform duration-1000 hover:scale-105; }
+    
+    .badge {
+      @apply absolute top-8 left-8 bg-black/5 backdrop-blur-md text-gray-800 text-[10px] font-black uppercase tracking-[0.2em] px-4 py-2 rounded-full;
+    }
+  }
+
+  .info-section {
+    @apply lg:w-1/2 p-10 lg:p-20 flex flex-col justify-center;
+
+    .category-tag { @apply text-blue-600 font-black tracking-[0.3em] uppercase text-[11px] mb-4 block; }
+    .brand-name { @apply text-5xl lg:text-6xl font-black text-gray-900 leading-none mb-2 tracking-tighter; }
+    .model-name { @apply text-2xl text-gray-400 font-light tracking-tight mb-8; }
+
+    .description-box {
+      @apply mb-8 relative;
+      .section-title { @apply text-gray-300 text-[10px] font-bold uppercase tracking-[0.2em] mb-3; }
+      .description-text { @apply text-gray-600 leading-relaxed text-base italic font-light; }
+    }
+
+    .specs-box {
+      @apply mb-8 pt-6 border-t border-gray-100;
+      .section-title { @apply text-gray-300 text-[10px] font-bold uppercase tracking-[0.2em] mb-4; }
+      
+      .specs-grid {
+        @apply grid grid-cols-2 sm:grid-cols-3 gap-4;
+        
+        .spec-item {
+          @apply flex flex-col bg-[#F9FAFB] p-3 rounded-2xl border border-gray-100/50;
+          .spec-label { @apply text-[10px] text-gray-400 uppercase tracking-wider font-semibold mb-1; }
+          .spec-value { @apply text-sm text-gray-800 font-medium truncate; }
+        }
+      }
+    }
+
+    .features-box {
+      @apply mb-8;
+      .section-title { @apply text-gray-300 text-[10px] font-bold uppercase tracking-[0.2em] mb-3; }
+      
+      .features-list {
+        @apply flex flex-wrap gap-2;
+        .feature-tag {
+          @apply bg-blue-50 text-blue-700 text-xs px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5 border border-blue-100/50;
+          .check-icon { @apply text-blue-500 font-bold text-[10px]; }
+        }
+      }
+    }
+
+    .price-box {
+      @apply mb-8 pt-6 border-t border-gray-100;
+      .price-label { @apply block text-gray-400 text-[10px] font-black tracking-widest mb-2; }
+      .price-value { 
+        @apply text-4xl lg:text-5xl font-black text-blue-600 flex items-center gap-3 flex-wrap;
+        .original-price { @apply text-xl text-gray-300 line-through font-normal; }
+        .vat-tag { @apply text-[10px] text-gray-300 font-medium tracking-normal; }
+      }
+    }
+
+    .status-box {
+      @apply flex flex-col gap-2 mb-10 pb-8 border-b border-gray-50;
+      .status-indicator {
+        @apply text-green-500 flex items-center gap-2 font-bold text-sm;
+        .dot { @apply w-2 h-2 bg-green-500 rounded-full animate-pulse; }
+      }
+      .shipping-tag { @apply text-gray-400 text-xs font-medium; }
+    }
+
+    .cart-btn {
+      @apply w-full sm:w-1/2 py-5 bg-gray-900 hover:bg-black text-white rounded-[20px] flex items-center justify-center transition-all transform active:scale-[0.98] font-bold text-base border-none cursor-pointer;
+    }
+
+    .whatsapp-btn {
+      @apply w-full sm:w-1/2 py-5 bg-[#25D366] hover:bg-[#1DA851] text-white rounded-[20px] flex items-center justify-center gap-3 transition-all transform active:scale-[0.98] shadow-2xl shadow-green-200 font-bold text-base border-none cursor-pointer;
+    }
+  }
+}
+
+.loader-wrapper {
+  @apply flex justify-center py-40;
+  .spinner { @apply animate-spin rounded-full h-16 w-16 border-b-4 border-blue-600; }
+}

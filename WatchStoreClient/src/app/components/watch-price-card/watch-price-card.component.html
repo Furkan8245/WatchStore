@@ -1,0 +1,26 @@
+<div class="glass-card group">
+  <div class="glass-shine"></div>
+
+  <div class="info-section">
+    <span class="label text-blue-500/70">{{ messages.WATCH_PRICE_CARD.LABEL_SPECIAL_PRICE }}</span>
+    <div class="price-wrapper">
+      <span class="price-value">
+        {{ price | currency:'TRY':'symbol':'1.0-0' }}
+      </span>
+      <span class="kdv-badge">{{ messages.WATCH_PRICE_CARD.BADGE_KDV }}</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="info-section">
+    <span class="label text-gray-400">{{ messages.WATCH_PRICE_CARD.LABEL_INVENTORY }}</span>
+    <div class="stock-wrapper">
+      <div class="status-indicator">
+        <span class="ping"></span>
+        <span class="dot"></span>
+      </div>
+      <span class="stock-text">{{ messages.WATCH_PRICE_CARD.STATUS_AVAILABLE }} ({{ stock }})</span>
+    </div>
+  </div>
+</div>

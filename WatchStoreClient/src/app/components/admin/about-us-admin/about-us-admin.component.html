@@ -1,0 +1,14 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+  <app-about-us-admin-form
+    [editItem]="facade.selectedItemForEdit"
+    [isFormLoading]="facade.isLoading"
+    (save)="onSave($event)">
+  </app-about-us-admin-form>
+
+  <app-about-us-admin-table
+    [items]="facade.aboutUsList"
+    [isLoading]="facade.isLoading"
+    (edit)="onEdit($event)"
+    (delete)="onDelete($event)">
+  </app-about-us-admin-table>
+</div>

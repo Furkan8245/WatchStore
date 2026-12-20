@@ -1,0 +1,63 @@
+<div class="inline-brand">
+  <div class="inline-brand__header">
+    <span class="inline-brand__title">Hızlı Marka & Logo Ekle</span>
+    <button
+      type="button"
+      (click)="cancelled.emit()"
+      class="inline-brand__close"
+    >
+      Kapat
+    </button>
+  </div>
+
+  <div class="inline-brand__grid">
+    <div>
+      <label class="inline-brand__label">Marka Adı *</label>
+      <input
+        type="text"
+        [(ngModel)]="brandName"
+        (keyup.enter)="save(fileInput)"
+        placeholder="Örn: Seiko, Tissot..."
+        class="inline-brand__input"
+      />
+    </div>
+
+    <div>
+      <label class="inline-brand__label">Logo Görseli</label>
+      <input
+        #fileInput
+        type="file"
+        accept=".png,.jpg,.jpeg,.webp,.svg,image/*"
+        (change)="onFileChange($event)"
+        class="inline-brand__file"
+      />
+    </div>
+  </div>
+
+  @if (previewUrl()) {
+    <div class="inline-brand__preview">
+      <div class="inline-brand__preview-info">
+        <img [src]="previewUrl()" alt="Logo önizleme" class="inline-brand__preview-img" />
+        <span class="inline-brand__preview-name">{{ selectedFile()?.name }}</span>
+      </div>
+      <button
+        type="button"
+        (click)="clearFile(fileInput)"
+        class="inline-brand__remove"
+      >
+        Kaldır
+      </button>
+    </div>
+  }
+
+  <div class="inline-brand__actions">
+    <button
+      type="button"
+      (click)="save(fileInput)"
+      [disabled]="saving()"
+      class="inline-brand__submit"
+    >
+      {{ saving() ? 'Kaydediliyor...' : 'Markayı Kaydet ve Seç' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="brand-dropdown">
+  <button
+    type="button"
+    (click)="toggleDropdown()"
+    [class.brand-dropdown__trigger--invalid]="invalid()"
+    class="brand-dropdown__trigger"
+  >
+    <span [class.brand-dropdown__placeholder]="!selectedBrandName()">
+      {{ selectedBrandName() || 'Marka Seçin' }}
+    </span>
+    <svg
+      class="brand-dropdown__chevron"
+      [class.brand-dropdown__chevron--open]="isOpen()"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+    >
+      <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+    </svg>
+  </button>
+
+  @if (isOpen()) {
+    <div class="brand-dropdown__menu">
+      <ul class="brand-dropdown__list">
+        @for (brand of brands(); track brand.id) {
+          <li>
+            <button
+              type="button"
+              (click)="selectBrand(brand)"
+              class="brand-dropdown__option"
+              [class.brand-dropdown__option--selected]="brand.id === selectedBrandId()"
+            >
+              <span>{{ brand.name }}</span>
+              @if (brand.id === selectedBrandId()) {
+                <span class="brand-dropdown__check">Seçili</span>
+              }
+            </button>
+          </li>
+        } @empty {
+          <li class="brand-dropdown__empty">Listelenecek marka bulunamadı.</li>
+        }
+      </ul>
+
+      <div class="brand-dropdown__footer">
+        <button
+          type="button"
+          (click)="triggerAddNewBrand()"
+          class="brand-dropdown__add-btn"
+        >
+          <span>+ Yeni Marka Ekle</span>
+        </button>
+      </div>
+    </div>
+  }
+</div>

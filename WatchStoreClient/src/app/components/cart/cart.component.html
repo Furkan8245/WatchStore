@@ -1,0 +1,82 @@
+<div class="container mx-auto p-6 max-w-4xl">
+  <h2 class="text-3xl font-black text-gray-900 mb-6">Sepetim</h2>
+
+  @if (cartService.items().length === 0) {
+    <div class="text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-sm">
+      <p class="text-gray-400 text-lg mb-6">Sepetinizde henüz ürün bulunmuyor.</p>
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <div class="lg:col-span-2 space-y-4">
+        @for (item of cartService.items(); track item.watch.id) {
+          <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+            <div class="flex items-center gap-4">
+              <img 
+                [src]="item.watch.imageUrl" 
+                appImageFallback
+                [alt]="item.watch | watchTitle" 
+                class="w-16 h-16 object-cover rounded-xl" />
+              <div>
+                <h3 class="font-bold text-gray-900">{{ item.watch | watchTitle }}</h3>
+                <p class="text-sm font-semibold text-blue-600">{{ item.watch.price | currency:'TRY':'symbol':'1.0-0' }}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden">
+                <button 
+                  (click)="decreaseQuantity(item.watch.id, item.quantity)"
+                  class="px-3 py-1 bg-gray-50 hover:bg-gray-100 font-bold text-gray-600 cursor-pointer">
+                  -
+                </button>
+                <span class="px-3 py-1 font-bold text-gray-800 text-sm">{{ item.quantity }}</span>
+                <button 
+                  (click)="increaseQuantity(item.watch.id, item.quantity)"
+                  class="px-3 py-1 bg-gray-50 hover:bg-gray-100 font-bold text-gray-600 cursor-pointer">
+                  +
+                </button>
+              </div>
+
+              <button 
+                (click)="removeItem(item.watch.id)"
+                class="p-2 text-red-500 hover:bg-red-50 rounded-xl transition-colors cursor-pointer">
+                Kaldır
+              </button>
+            </div>
+          </div>
+        }
+
+        <div class="flex justify-end pt-2">
+          <button 
+            (click)="clearCart()"
+            class="text-xs font-semibold text-gray-400 hover:text-red-500 transition-colors cursor-pointer">
+            Sepeti Temizle
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm h-fit space-y-6">
+        <h3 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3">Sipariş Özeti</h3>
+        
+        <div class="space-y-3">
+          <div class="flex justify-between text-sm text-gray-500">
+            <span>Toplam Ürün:</span>
+            <span class="font-bold text-gray-800">{{ cartService.totalItems() }} adet</span>
+          </div>
+          <div class="flex justify-between text-base border-t border-gray-100 pt-3">
+            <span class="font-bold text-gray-900">Genel Toplam:</span>
+            <span class="text-xl font-black text-blue-600">{{ cartService.totalPrice() | currency:'TRY':'symbol':'1.0-0' }}</span>
+          </div>
+        </div>
+
+        <button 
+          (click)="checkout()"
+          class="w-full py-3.5 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold rounded-2xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-md shadow-green-100 border-none cursor-pointer text-sm">
+          WhatsApp ile Siparişi Tamamla
+        </button>
+      </div>
+
+    </div>
+  }
+</div>

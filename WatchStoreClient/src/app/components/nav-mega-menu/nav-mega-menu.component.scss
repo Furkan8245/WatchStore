@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.group {
+  perspective: 1000px;
+  
+  img {
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+}

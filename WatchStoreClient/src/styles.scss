@@ -1,0 +1,20 @@
+@import "ngx-toastr/toastr";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#toast-container {
+  z-index: 9999999 !important;
+  position: fixed !important;
+  pointer-events: none !important; 
+}
+#toast-container > div {
+  pointer-events: auto !important; 
+  opacity: 1 !important;
+  display: block !important;
+}
+#toast-container.toast-top-right {
+  top: 1rem !important;
+  right: 1rem !important;
+}

@@ -1,0 +1,17 @@
+.animate-ticker {
+  display: inline-flex;
+  animation: ticker-scroll 35s linear infinite;
+  
+  &:hover {
+    animation-play-state: paused; // Kullanıcı fareyle üstüne geldiğinde kur rahat okunsun diye durur kanka
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0); // Tam yarıya geldiğinde döngü başa sarar, kesintisiz akar
+  }
+}

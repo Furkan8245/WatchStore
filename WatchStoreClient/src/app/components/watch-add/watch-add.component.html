@@ -1,0 +1,139 @@
+<form [formGroup]="watchForm" (ngSubmit)="onSubmit()" class="watch-form">
+  <div class="form-row">
+    <div class="form-group">
+      <label>MARKA</label>
+      <input formControlName="brand" type="text" placeholder="Örn: Seiko" />
+    </div>
+
+    <div class="form-group">
+      <label>MODEL</label>
+      <input formControlName="model" type="text" placeholder="Örn: Prospex" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>{{ messages.WATCH_ADMIN.LABEL_PRICE }}</label>
+      <input formControlName="price" type="number" min="1" />
+    </div>
+
+    <div class="form-group">
+      <label>STOK ADEDİ</label>
+      <input formControlName="stock" type="number" min="0" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>KATEGORİ</label>
+      <select formControlName="categoryId">
+        <option [ngValue]="null">Kategori Seçiniz</option>
+        <option *ngFor="let category of categories()" [value]="category.id">
+          {{ category.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>CİNSİYET</label>
+      <select formControlName="gender">
+        <option [ngValue]="null">Seçiniz</option>
+        <option value="Erkek">Erkek</option>
+        <option value="Kadın">Kadın</option>
+        <option value="Unisex">Unisex</option>
+        <option value="Diğer">Diğer</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>KORDON MALZEMESİ</label>
+      <select formControlName="strapMaterial">
+        <option [ngValue]="null">Seçiniz</option>
+        <option value="Deri">Deri</option>
+        <option value="Çelik">Çelik</option>
+        <option value="Silikon">Silikon</option>
+        <option value="Titanyum">Titanyum</option>
+        <option value="Hasır">Hasır</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>CAM TİPİ</label>
+      <select formControlName="glassType">
+        <option [ngValue]="null">Seçiniz</option>
+        <option value="Safir">Safir</option>
+        <option value="Mineral">Mineral</option>
+        <option value="Kristal">Kristal</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>MEKANİZMA</label>
+      <select formControlName="movementType">
+        <option [ngValue]="null">Seçiniz</option>
+        <option value="Otomatik">Otomatik</option>
+        <option value="Pilli (Quartz)">Pilli (Quartz)</option>
+        <option value="Kurmalı">Kurmalı</option>
+        <option value="Solar">Solar</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>SU GEÇİRMEZLİK</label>
+      <select formControlName="waterResistance">
+        <option [ngValue]="null">Seçiniz</option>
+        <option value="3 ATM">3 ATM</option>
+        <option value="5 ATM">5 ATM</option>
+        <option value="10 ATM">10 ATM</option>
+        <option value="20 ATM">20 ATM</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>KASA ÇAPI (mm)</label>
+      <input formControlName="caseDiameter" type="number" placeholder="Örn: 42" />
+    </div>
+
+    <div class="form-group">
+      <label>KASA RENGİ</label>
+      <select formControlName="caseColor">
+        <option [ngValue]="null">Seçiniz</option>
+        <option value="Siyah">Siyah</option>
+        <option value="Gümüş">Gümüş</option>
+        <option value="Altın">Altın</option>
+        <option value="Rose Gold">Rose Gold</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group full-width">
+    <label>EK ÖZELLİKLER</label>
+    <div class="checkbox-group">
+      <label *ngFor="let feature of availableFeatures" class="checkbox-label">
+        <input type="checkbox" [value]="feature" (change)="onFeatureChange($event)" />
+        {{ feature }}
+      </label>
+    </div>
+  </div>
+
+  <div class="form-group full-width">
+    <label>{{ messages.WATCH_ADMIN.LABEL_UPLOAD_IMAGE }}</label>
+    <input #fileInput type="file" (change)="onFileSelected($event)" [disabled]="isUploading()" />
+    <span *ngIf="isUploading()">{{ messages.WATCH_ADMIN.UPLOADING }}</span>
+  </div>
+
+  <div class="form-group full-width">
+    <label>AÇIKLAMA</label>
+    <textarea formControlName="description" rows="3"></textarea>
+  </div>
+
+  <button type="submit" [disabled]="watchForm.invalid || isUploading() || isSubmitting()">
+    {{ messages.WATCH_ADMIN.BTN_SAVE }}
+  </button>
+</form>

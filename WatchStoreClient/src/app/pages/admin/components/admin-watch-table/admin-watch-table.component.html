@@ -1,0 +1,68 @@
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-gray-50 border-b border-gray-100 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <th class="p-4">Görsel</th>
+          <th class="p-4">Ürün Bilgisi</th>
+          <th class="p-4">Fiyat</th>
+          <th class="p-4 text-center">Stok Durumu</th>
+          <th class="p-4 text-right">İşlemler</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-50 text-sm text-gray-700">
+        @for (item of watches(); track item.id) {
+          <tr class="hover:bg-gray-50/50 transition-colors">
+            <td class="p-4 w-20">
+              <div class="w-12 h-12 relative rounded-lg overflow-hidden border border-gray-100">
+                <app-image [src]="item.imageUrl" [alt]="item.brand"></app-image>
+              </div>
+            </td>
+            <td class="p-4">
+              <div class="font-bold text-gray-800">{{ item.brand }}</div>
+              <div class="text-xs text-gray-400 mt-0.5">{{ item.model }}</div>
+            </td>
+            <td class="p-4 font-medium text-gray-600">{{ item.price | number }} TL</td>
+            <td class="p-4">
+              <div class="flex items-center justify-center gap-2">
+                <button 
+                  (click)="handleStockChange(item.id, item.stock, -1)" 
+                  class="w-6 h-6 bg-red-50 hover:bg-red-100 text-red-600 font-bold rounded flex items-center justify-center transition-colors">
+                  -
+                </button>
+                <span class="w-10 text-center font-bold" [class.text-red-600]="item.stock <= 5">
+                  {{ item.stock }}
+                </span>
+                <button 
+                  (click)="handleStockChange(item.id, item.stock, 1)" 
+                  class="w-6 h-6 bg-green-50 hover:bg-green-100 text-green-600 font-bold rounded flex items-center justify-center transition-colors">
+                  +
+                </button>
+              </div>
+            </td>
+            <td class="p-4 text-right">
+              <div class="flex justify-end gap-2">
+                <button 
+                  (click)="edit.emit(item)" 
+                  class="px-2.5 py-1.5 text-blue-600 hover:bg-blue-50 font-medium rounded text-xs transition-colors">
+                  Düzenle
+                </button>
+                <button 
+                  (click)="delete.emit(item.id)" 
+                  class="px-2.5 py-1.5 text-red-600 hover:bg-red-50 font-medium rounded text-xs transition-colors">
+                  Sil
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="text-center py-8 text-gray-500 font-medium">
+              Gösterilecek ürün bulunamadı.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

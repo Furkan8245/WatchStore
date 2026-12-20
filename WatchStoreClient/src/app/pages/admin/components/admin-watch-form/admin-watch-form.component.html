@@ -1,0 +1,343 @@
+<form
+  [formGroup]="watchForm"
+  (ngSubmit)="onSubmit()"
+  class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 sm:p-8 space-y-6 animate-fade-in"
+>
+  <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+    <div>
+      <h3 class="text-lg font-bold text-gray-900">
+        {{ editingId ? 'Saati Düzenle' : 'Yeni Saat Ekle' }}
+      </h3>
+      <p class="text-xs text-gray-400 mt-0.5">
+        Ürün bilgilerini eksiksiz doldurup kaydedin.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      (click)="onCancel()"
+      class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition cursor-pointer"
+    >
+      İptal
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="md:col-span-2 lg:col-span-1">
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Marka</label>
+
+      <app-brand-selector-dropdown
+        [brands]="brands()"
+        [selectedBrandId]="watchForm.get('brandId')?.value ?? null"
+        [invalid]="isFieldInvalid('brand')"
+        (brandSelected)="onBrandSelected($event)"
+        (addNewBrandClicked)="openBrandCreator()"
+      />
+
+      <div class="mt-2 flex items-center justify-between gap-2">
+        @if (isFieldInvalid('brand')) {
+          <span class="text-xs text-red-500 font-medium">Marka seçimi zorunludur.</span>
+        } @else {
+          <span class="text-xs text-gray-400">Listeden seçin veya yeni ekleyin.</span>
+        }
+
+        <button
+          type="button"
+          (click)="openBrandCreator()"
+          class="text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer shrink-0"
+        >
+          + Yeni Marka Ekle
+        </button>
+      </div>
+
+      @if (showBrandCreator()) {
+        <app-inline-brand-creator
+          (brandCreated)="onInlineBrandCreated($event)"
+          (cancelled)="showBrandCreator.set(false)"
+        />
+      }
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Model</label>
+      <input
+        type="text"
+        formControlName="model"
+        placeholder="Örn: SNXS79K"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm"
+        [class.border-red-500]="isFieldInvalid('model')"
+      />
+      @if (isFieldInvalid('model')) {
+        <span class="text-xs text-red-500 font-medium mt-1 block">Model alanı zorunludur.</span>
+      }
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Kategori</label>
+      <select
+        formControlName="categoryId"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm cursor-pointer"
+        [class.border-red-500]="isFieldInvalid('categoryId')"
+      >
+        <option [ngValue]="null">Kategori Seçin</option>
+        @for (category of categories(); track category.id) {
+          <option [ngValue]="category.id">{{ category.name }}</option>
+        }
+      </select>
+      @if (isFieldInvalid('categoryId')) {
+        <span class="text-xs text-red-500 font-medium mt-1 block">Kategori zorunludur.</span>
+      }
+    </div>
+
+    @if (!isOtherCategorySelected()) {
+      <div>
+        <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Saatin Cinsi</label>
+        <select
+          formControlName="watchStyleId"
+          class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm cursor-pointer"
+        >
+          <option [ngValue]="null">Seçiniz</option>
+          @for (style of watchStyles(); track style.id) {
+            <option [ngValue]="style.id">{{ style.name }}</option>
+          }
+        </select>
+      </div>
+    }
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Satış Fiyatı (TL)</label>
+      <input
+        type="number"
+        formControlName="price"
+        min="1"
+        placeholder="0"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm"
+        [class.border-red-500]="isFieldInvalid('price')"
+      />
+      @if (isFieldInvalid('price')) {
+        <span class="text-xs text-red-500 font-medium mt-1 block">Geçerli bir satış fiyatı giriniz.</span>
+      }
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Orijinal Fiyat</label>
+      <input
+        type="number"
+        formControlName="originalPrice"
+        min="0"
+        placeholder="Opsiyonel"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm"
+      />
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">İndirim Oranı (%)</label>
+      <input
+        type="number"
+        formControlName="discountRate"
+        min="0"
+        max="100"
+        placeholder="0"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm"
+      />
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Stok Adedi</label>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          (click)="adjustStock(-1)"
+          class="w-11 h-12 rounded-2xl bg-gray-100 hover:bg-gray-200 font-bold text-gray-700 transition cursor-pointer"
+        >
+          -
+        </button>
+        <input
+          type="number"
+          formControlName="stock"
+          min="0"
+          class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 text-center transition text-sm"
+          [class.border-red-500]="isFieldInvalid('stock')"
+        />
+        <button
+          type="button"
+          (click)="adjustStock(1)"
+          class="w-11 h-12 rounded-2xl bg-gray-100 hover:bg-gray-200 font-bold text-gray-700 transition cursor-pointer"
+        >
+          +
+        </button>
+      </div>
+      @if (isFieldInvalid('stock')) {
+        <span class="text-xs text-red-500 font-medium mt-1 block">Stok sıfırdan küçük olamaz.</span>
+      }
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Cinsiyet</label>
+      <select
+        formControlName="gender"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm cursor-pointer"
+      >
+        <option value="">Seçiniz</option>
+        @for (gender of watchOptions.genders; track gender) {
+          <option [value]="gender">{{ gender }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Kordon Malzemesi</label>
+      <select
+        formControlName="strapMaterial"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm cursor-pointer"
+      >
+        <option value="">Seçiniz</option>
+        @for (strap of watchOptions.strapMaterials; track strap) {
+          <option [value]="strap">{{ strap }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Cam Tipi</label>
+      <select
+        formControlName="glassType"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm cursor-pointer"
+      >
+        <option value="">Seçiniz</option>
+        @for (glass of watchOptions.glassTypes; track glass) {
+          <option [value]="glass">{{ glass }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Mekanizma</label>
+      <select
+        formControlName="movementType"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm cursor-pointer"
+      >
+        <option value="">Seçiniz</option>
+        @for (movement of watchOptions.movementTypes; track movement) {
+          <option [value]="movement">{{ movement }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Su Geçirmezlik</label>
+      <select
+        formControlName="waterResistance"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm cursor-pointer"
+      >
+        <option value="">Seçiniz</option>
+        @for (wr of watchOptions.waterResistances; track wr) {
+          <option [value]="wr">{{ wr }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Kasa Çapı (mm)</label>
+      <input
+        type="number"
+        formControlName="caseDiameter"
+        min="0"
+        placeholder="Örn: 40"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm"
+      />
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Kasa Rengi</label>
+      <select
+        formControlName="caseColor"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm cursor-pointer"
+      >
+        <option value="">Seçiniz</option>
+        @for (color of watchOptions.caseColors; track color) {
+          <option [value]="color">{{ color }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Öne Çıkan Ek Özellikler</label>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+      @for (feature of watchOptions.features; track feature) {
+        <label class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-100 hover:border-blue-300 cursor-pointer text-xs font-medium text-gray-700 transition">
+          <input
+            type="checkbox"
+            [checked]="isFeatureSelected(feature)"
+            (change)="toggleFeature(feature, $event)"
+            class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+          />
+          <span>{{ feature }}</span>
+        </label>
+      }
+    </div>
+  </div>
+
+  <div>
+    <label class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-gray-50 border border-gray-100 w-fit cursor-pointer">
+      <input
+        type="checkbox"
+        formControlName="isBestSeller"
+        class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 w-4 h-4"
+      />
+      <span class="text-sm font-semibold text-gray-800">Çok Satan Ürün Olarak İşaretle</span>
+    </label>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Ürün Görseli</label>
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+        class="w-full px-3 py-2.5 rounded-2xl bg-gray-50 border border-gray-100 text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-white cursor-pointer"
+      />
+      @if (imageUrlPreview()) {
+        <div class="mt-3 p-2 rounded-2xl border border-gray-100 bg-gray-50 w-fit">
+          <img
+            [src]="imageUrlPreview()"
+            alt="Ürün görsel önizleme"
+            class="h-28 w-28 object-contain rounded-xl"
+          />
+        </div>
+      }
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Açıklama</label>
+      <textarea
+        formControlName="description"
+        rows="4"
+        placeholder="Ürün açıklamasını girin..."
+        class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:border-blue-500 font-medium text-gray-900 transition text-sm resize-none"
+        [class.border-red-500]="isFieldInvalid('description')"
+      ></textarea>
+      @if (isFieldInvalid('description')) {
+        <span class="text-xs text-red-500 font-medium mt-1 block">Açıklama alanı zorunludur.</span>
+      }
+    </div>
+  </div>
+
+  <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+    <button
+      type="button"
+      (click)="onCancel()"
+      class="px-5 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-bold transition cursor-pointer"
+    >
+      İptal
+    </button>
+    <button
+      type="submit"
+      class="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition cursor-pointer"
+    >
+      {{ editingId ? 'Güncelle' : 'Kaydet' }}
+    </button>
+  </div>
+</form>

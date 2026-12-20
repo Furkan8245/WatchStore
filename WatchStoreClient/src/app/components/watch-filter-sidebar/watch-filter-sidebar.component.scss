@@ -1,0 +1,119 @@
+.filter-sidebar {
+  width: 280px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+
+  .filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+
+    h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #333333;
+    }
+
+    .btn-clear {
+      background: none;
+      border: none;
+      color: #f27a1a;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .filter-group {
+    margin-bottom: 16px;
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #666666;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid #e6e6e6;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #333;
+      background-color: #fafafa;
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+
+      &:focus {
+        outline: none;
+        border-color: #f27a1a;
+        background-color: #fff;
+      }
+    }
+
+    .price-inputs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      input[type="number"] {
+        width: 100%;
+        height: 38px;
+        padding: 0 8px;
+        border: 1px solid #e6e6e6;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        background-color: #fafafa;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: #f27a1a;
+          background-color: #fff;
+        }
+      }
+
+      span {
+        color: #999;
+      }
+    }
+  }
+
+  .filter-actions {
+    margin-top: 24px;
+
+    .btn-apply {
+      width: 100%;
+      height: 42px;
+      background-color: #f27a1a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(242, 122, 26, 0.2);
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #d6640f;
+      }
+    }
+  }
+}
